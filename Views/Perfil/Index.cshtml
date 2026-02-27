@@ -1,0 +1,20 @@
+@model SaiyaGymWeb.Models.Cliente
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container mt-4">
+    <div class="card bg-dark text-light">
+        <div class="card-header">
+            <h3>Mi Perfil</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Usuario:</strong> @Model.Usuario</p>
+            <p><strong>Nombre:</strong> @Model.Nombres @Model.Apellidos</p>
+            <p><strong>Teléfono:</strong> @Model.Telefono</p>
+            <p><strong>Estado de cuenta:</strong> @Model.EstadoCuenta</p>
+            <p><strong>Fecha de registro:</strong> @(Model.FechaRegistro.HasValue ? Model.FechaRegistro.Value.ToShortDateString() : "")</p>
+        </div>
+    </div>
+</div>

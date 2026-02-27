@@ -1,0 +1,36 @@
+@model SaiyaGymWeb.Models.Membresia
+
+@{
+    ViewData["Title"] = "Crear Membresía";
+}
+
+<div class="container mt-4">
+    <div class="card bg-dark text-light">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>Crear Membresía</h4>
+            <a asp-action="Index" class="btn btn-outline-light btn-sm">Volver</a>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="NombrePlan" class="form-label"></label>
+                    <input asp-for="NombrePlan" class="form-control bg-secondary text-light" />
+                    <span asp-validation-for="NombrePlan" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Precio" class="form-label"></label>
+                    <input asp-for="Precio" class="form-control bg-secondary text-light" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DuracionDias" class="form-label"></label>
+                    <input asp-for="DuracionDias" class="form-control bg-secondary text-light" />
+                </div>
+                <button type="submit" class="btn btn-neon">Crear</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

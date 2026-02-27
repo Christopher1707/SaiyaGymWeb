@@ -1,0 +1,261 @@
+@model SaiyaGymWeb.Models.ClienteCreateViewModel
+
+@{
+    ViewData["Title"] = "Crear Cliente";
+    var membresiaDtos = new List<object>();
+    if (Model.Membresias != null)
+    {
+        foreach (var m in Model.Membresias)
+        {
+            membresiaDtos.Add(new { id = m.MembresiaId, precio = m.Precio, duracion = m.DuracionDias });
+        }
+    }
+    var membresiasJson = System.Text.Json.JsonSerializer.Serialize(membresiaDtos);
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("es-PE");
+}
+
+<div class="container mt-4">
+    <div class="card bg-dark text-light">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>Crear Cliente</h4>
+            <a asp-action="Index" class="btn btn-outline-light btn-sm">Volver</a>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" id="createForm">
+                <div asp-validation-summary="All" class="text-danger mb-3" id="validationSummary"></div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="mb-3">
+                            <label asp-for="Usuario" class="form-label"></label>
+                            <input asp-for="Usuario" class="form-control bg-secondary text-light" />
+                            <span asp-validation-for="Usuario" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" type="password" class="form-control bg-secondary text-light" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Nombres" class="form-label"></label>
+                            <input asp-for="Nombres" class="form-control bg-secondary text-light" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Apellidos" class="form-label"></label>
+                            <input asp-for="Apellidos" class="form-control bg-secondary text-light" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Telefono" class="form-label"></label>
+                            <input asp-for="Telefono" class="form-control bg-secondary text-light" />
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input asp-for="TieneExperiencia" class="form-check-input" type="checkbox" id="tieneExperiencia" />
+                            <label class="form-check-label" for="tieneExperiencia">¿Tiene experiencia previa?</label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="MembresiaId" class="form-label">Membresía</label>
+                            <select asp-for="MembresiaId" asp-items="ViewBag.MembresiaId" id="MembresiaId" class="form-control bg-secondary text-light">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+
+                        <!-- Bind to TienePersonalizado to match ViewModel -->
+                        <div class="form-check form-switch mb-3" id="personalizadoToggleWrapper">
+                            <input asp-for="TienePersonalizado" class="form-check-input" type="checkbox" id="TienePersonalizado" />
+                            <label class="form-check-label" for="TienePersonalizado">¿Añadir Entrenamiento Personalizado? (+ S/ 80.00 x 1 Mes)</label>
+                        </div>
+
+                        <!-- Entrenador hidden by default -->
+                        <div class="mb-3" id="entrenadorWrapper" style="display:none;">
+                            <label for="EntrenadorId" class="form-label">Entrenador</label>
+                            <select asp-for="EntrenadorId" asp-items="ViewBag.EntrenadorId" id="EntrenadorId" class="form-control bg-secondary text-light">
+                                <option value="">(Sin entrenador)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="MetodoPagoId" class="form-label">Método de Pago</label>
+                            <select asp-for="MetodoPagoId" asp-items="ViewBag.MetodoPagoId" id="MetodoPagoId" class="form-control bg-secondary text-light">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FechaInicio" class="form-label">Fecha Inicio</label>
+                            <input asp-for="FechaInicio" type="date" class="form-control bg-secondary text-light" />
+                        </div>
+
+                        <input asp-for="MontoTotal" type="hidden" id="MontoTotal" />
+
+                        <button type="submit" class="btn btn-neon" id="submitBtn">Crear y suscribir</button>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="card bg-dark text-light border-neon">
+                            <div class="card-header text-neon">Resumen de Compra</div>
+                            <div class="card-body">
+                                <p>Costo Membresía: <span id="costoMembresia">-</span></p>
+                                <p>Extra Personalizado: <span id="extraPersonalizado">-</span></p>
+                                <hr />
+                                <h4 class="text-warning">TOTAL: <span id="totalPagar">-</span></h4>
+                            </div>
+                            <div class="card-footer text-muted small">Los precios se actualizan en tiempo real. Moneda: S/ (PEN)</div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Parse server-side list
+        const _membresiasList = @Html.Raw(membresiasJson);
+        const membresiaData = {};
+        (_membresiasList || []).forEach(m => { membresiaData[String(m.id)] = { precio: m.precio, duracion: m.duracion }; });
+
+        (function() {
+            const form = document.getElementById('createForm');
+            const tieneExp = document.getElementById('tieneExperiencia');
+            const entrenadorWrapper = document.getElementById('entrenadorWrapper');
+            const entrenadorSelect = document.getElementById('EntrenadorId');
+            const membresiaSelect = document.getElementById('MembresiaId');
+            const personalizadoToggleWrapper = document.getElementById('personalizadoToggleWrapper');
+            const personalizadoToggle = document.getElementById('TienePersonalizado');
+            const montoTotalInput = document.getElementById('MontoTotal');
+            const validationSummary = document.getElementById('validationSummary');
+
+            const costoMembresiaEl = document.getElementById('costoMembresia');
+            const extraPersonalizadoEl = document.getElementById('extraPersonalizado');
+            const totalPagarEl = document.getElementById('totalPagar');
+
+            const COSTO_PERSONALIZADO = 80.00; // Soles
+
+            const formatter = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
+
+            function getSelectedMembresia() {
+                const val = membresiaSelect ? membresiaSelect.value : null;
+                if (!val) return { precio: 0, duracion: 0 };
+                // Try to get from dataset of selected option first
+                const opt = membresiaSelect.selectedOptions && membresiaSelect.selectedOptions[0];
+                if (opt) {
+                    const dp = opt.getAttribute('data-precio');
+                    const dd = opt.getAttribute('data-duracion');
+                    if (dp) return { precio: parseFloat(dp), duracion: parseInt(dd) || 0 };
+                }
+                const entry = membresiaData[String(val)];
+                if (!entry) return { precio: 0, duracion: 0 };
+                return entry;
+            }
+
+            function updateUI() {
+                const tiene = tieneExp && tieneExp.checked;
+
+                if (!tiene) {
+                    if (personalizadoToggleWrapper) personalizadoToggleWrapper.classList.remove('d-none');
+                    if (personalizadoToggle && personalizadoToggle.checked) {
+                        entrenadorWrapper.style.display = 'block';
+                        entrenadorSelect.disabled = false;
+                    } else {
+                        entrenadorWrapper.style.display = 'none';
+                        entrenadorSelect.value = '';
+                        entrenadorSelect.disabled = true;
+                    }
+                } else {
+                    if (personalizadoToggleWrapper) personalizadoToggleWrapper.classList.add('d-none');
+                    if (personalizadoToggle) personalizadoToggle.checked = false;
+                    entrenadorWrapper.style.display = 'none';
+                    entrenadorSelect.value = '';
+                    entrenadorSelect.disabled = true;
+                }
+
+                updatePrices();
+            }
+
+            function updatePrices() {
+                const data = getSelectedMembresia();
+                const precio = parseFloat(data.precio) || 0;
+                const tiene = tieneExp && tieneExp.checked;
+                const deseaPersonalizado = personalizadoToggle && personalizadoToggle.checked && !tiene;
+                const extra = deseaPersonalizado ? COSTO_PERSONALIZADO : 0;
+                costoMembresiaEl.textContent = precio ? formatter.format(precio) : '-';
+                extraPersonalizadoEl.textContent = extra ? formatter.format(extra) : '-';
+                const total = precio + extra;
+                totalPagarEl.textContent = total ? formatter.format(total) : '-';
+                if (montoTotalInput) montoTotalInput.value = total.toFixed(2);
+            }
+
+            function clientValidate() {
+                // Clear summary
+                if (validationSummary) validationSummary.innerHTML = '';
+                const errors = [];
+                if (!membresiaSelect || !membresiaSelect.value) {
+                    errors.push('Debe seleccionar una membresía.');
+                }
+                const metodo = document.getElementById('MetodoPagoId');
+                if (!metodo || !metodo.value) {
+                    errors.push('Debe seleccionar un método de pago.');
+                }
+                const tiene = tieneExp && tieneExp.checked;
+                const deseaPersonalizado = personalizadoToggle && personalizadoToggle.checked && !tiene;
+                if (deseaPersonalizado) {
+                    if (!entrenadorSelect || !entrenadorSelect.value) {
+                        errors.push('Debe seleccionar un entrenador si añade entrenamiento personalizado.');
+                    }
+                }
+
+                if (errors.length) {
+                    if (validationSummary) validationSummary.innerHTML = errors.map(e => '<div>' + e + '</div>').join('');
+                    return false;
+                }
+                return true;
+            }
+
+            if (tieneExp) {
+                tieneExp.addEventListener('change', updateUI);
+            }
+            if (membresiaSelect) {
+                membresiaSelect.addEventListener('change', updatePrices);
+            }
+            if (personalizadoToggle) {
+                personalizadoToggle.addEventListener('change', function() {
+                    if (personalizadoToggle.checked) {
+                        entrenadorWrapper.style.display = 'block';
+                        entrenadorSelect.disabled = false;
+                    } else {
+                        entrenadorWrapper.style.display = 'none';
+                        entrenadorSelect.value = '';
+                        entrenadorSelect.disabled = true;
+                    }
+                    updatePrices();
+                });
+            }
+
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Ensure entrenador select is enabled if visible so its value posts
+                    if (entrenadorWrapper && entrenadorWrapper.style.display !== 'none') {
+                        entrenadorSelect.disabled = false;
+                    } else {
+                        entrenadorSelect.value = '';
+                        entrenadorSelect.disabled = true;
+                    }
+
+                    // Client-side validation
+                    if (!clientValidate()) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            }
+
+            // inicializar on load
+            window.addEventListener('load', function() {
+                updateUI();
+                updatePrices();
+            });
+        })();
+    </script>
+}

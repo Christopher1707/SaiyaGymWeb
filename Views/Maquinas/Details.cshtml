@@ -1,0 +1,22 @@
+@model SaiyaGymWeb.Models.Maquina
+
+@{
+    ViewData["Title"] = "Detalle Máquina";
+}
+
+<div class="container mt-4">
+    <div class="card bg-dark text-light">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>@Model.Nombre</h4>
+            <a asp-action="Index" class="btn btn-outline-light btn-sm">Volver</a>
+        </div>
+        <div class="card-body">
+            <p>@Model.Descripcion</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+            @if(!string.IsNullOrEmpty(Model.ImagenUrl))
+            {
+                <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="img-fluid" />
+            }
+        </div>
+    </div>
+</div>

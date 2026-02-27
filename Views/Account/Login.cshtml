@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Login - SaiyaGym";
+}
+
+<div class="login-wrapper d-flex justify-content-center align-items-center vh-100">
+    <div class="card login-card bg-dark text-light p-4 shadow-lg">
+        <div class="text-center mb-3">
+            <img src="~/images/logo.jpg" alt="SaiyaGym" class="logo img-fluid" style="width:180px; filter: drop-shadow(0 0 15px #FFD700);" />
+        </div>
+        <h3 class="text-center text-neon mb-3">Bienvenido a SaiyaGym</h3>
+        <form asp-action="Login" method="post" class="px-2">
+            <div class="mb-3">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input id="usuario" name="usuario" class="form-control bg-secondary text-light" />
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input id="password" name="password" type="password" class="form-control bg-secondary text-light" />
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg glow">Entrar</button>
+            </div>
+            <div class="text-danger mt-2">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@error.ErrorMessage</div>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Use brand gold accents for login background and card border */
+        .login-wrapper { background: radial-gradient(circle at top left, rgba(255,215,0,0.06), transparent 20%), var(--saiya-dark); }
+        .login-card { width: 380px; border: 1px solid rgba(255,215,0,0.08); }
+        .logo { filter: drop-shadow(0 0 15px #FFD700); }
+        .glow { box-shadow: 0 0 10px rgba(255,215,0,0.12), 0 0 30px rgba(255,215,0,0.08); }
+        /* Remove legacy green styles */
+        .btn-neon { display: none; }
+    </style>
+}

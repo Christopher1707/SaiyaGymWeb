@@ -1,0 +1,173 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Brand variables for SaiyaGym - updated palette (gold/orange) */
+:root {
+  --saiya-gold: #FFD700; /* Dorado principal */
+  --saiya-orange: #FF8C00; /* Naranja vibrante */
+  --saiya-dark: #0A0A0A; /* Fondo negro profundo */
+  --saiya-accent: rgba(255, 215, 0, 0.18); /* Resplandor dorado suave */
+  --saiya-text: #F8F4EA; /* off-white bone */
+  --saiya-vencido: #CC5500; /* naranja quemado / rojo oscuro para vencido */
+}
+
+html { font-size: 14px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+/* Focus outline and interactive focus uses golden accent */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.15rem rgba(255,215,0,0.12), 0 0 0 0.35rem var(--saiya-accent);
+  outline: none;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--saiya-dark);
+  color: var(--saiya-text);
+  margin-bottom: 60px;
+}
+
+/* Legacy overrides removed; consolidated below */
+
+/* Card and container backgrounds */
+.card.bg-dark, .card { background-color: #1A1A1A !important; border-radius: .6rem; }
+
+/* Typography helper — use existing class names for minimal view changes */
+.text-neon { color: var(--saiya-gold) !important; /* repurposed as brand gold */ }
+.text-brand { color: var(--saiya-gold) !important; }
+
+/* Form controls */
+.form-control {
+  background: #111;
+  color: var(--saiya-text);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  border-radius: .375rem;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--saiya-gold);
+  box-shadow: 0 0 12px rgba(255,215,0,0.22);
+}
+
+/* Checkboxes / switches: use gold when checked */
+.form-check-input:checked {
+  background-color: var(--saiya-gold) !important;
+  border-color: var(--saiya-gold) !important;
+}
+.form-check-input:focus {
+  box-shadow: 0 0 8px rgba(255,215,0,0.2);
+}
+
+/* Primary buttons (brand) */
+.btn-primary {
+  background: linear-gradient(90deg, var(--saiya-orange) 0%, var(--saiya-gold) 100%);
+  color: #000;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 10px rgba(255,140,0,0.12);
+  transition: filter 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 15px var(--saiya-gold);
+  transform: translateY(-1px);
+}
+
+/* Accent buttons kept for legacy but use brand palette */
+.btn-neon { background: linear-gradient(90deg, var(--saiya-orange) 0%, var(--saiya-gold) 100%); color:#000; border:none; }
+.btn-edit { background: linear-gradient(90deg, rgba(255,215,0,0.9), var(--saiya-gold)); color: #000; }
+.btn-delete { background: #b22222; color: #fff; }
+
+/* Table styles */
+.table thead th {
+  color: var(--saiya-gold);
+  border-bottom: 2px solid rgba(255,215,0,0.08);
+  background: rgba(0,0,0,0.04);
+}
+.table tbody tr:hover { background: rgba(255,255,255,0.02); transform: translateY(-1px); transition: background 0.12s ease, transform 0.12s ease; }
+
+/* Badges */
+.badge-activo {
+  background: var(--saiya-accent);
+  color: #000;
+  border: 1px solid var(--saiya-gold);
+  box-shadow: 0 0 10px rgba(255,215,0,0.18);
+}
+.badge-vencido {
+  background: var(--saiya-vencido);
+  color: #fff;
+  border: 1px solid rgba(0,0,0,0.2);
+  box-shadow: 0 0 8px rgba(204,85,0,0.12);
+}
+
+/* Accessibility tweaks */
+a.btn, .btn { border-radius: .45rem; }
+
+/* Ensure responsiveness */
+@media (max-width: 576px) { .login-card { width: 100% !important; margin: 0 1rem; } }
+
+/* Hero styles */
+.hero { position: relative; overflow: hidden; height: 60vh; display: flex; align-items: center; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .25; filter: blur(2px) contrast(.9); }
+.hero-overlay { position:absolute; inset:0; background: linear-gradient(180deg, rgba(10,10,10,0.6), rgba(10,10,10,0.9)); }
+.hero-content { position: relative; z-index: 2; padding-top: 4rem; }
+.hero-title { color: var(--saiya-gold); font-weight: 300; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: .02em; }
+.hero-sub { color: rgba(248,244,234,0.9); font-size: 1.2rem; max-width: 48rem; }
+.btn-cta { background: linear-gradient(90deg, var(--saiya-orange) 0%, var(--saiya-gold) 100%); color:#000; font-weight:700; box-shadow: 0 6px 18px rgba(255,140,0,0.12); border-radius:10px; padding: .8rem 1.4rem; }
+.hero-card { border: 1px solid rgba(255,215,0,0.06); border-radius: .75rem; }
+
+/* Cards */
+.maquina-card, .suplemento-card { border-radius: .6rem; overflow: hidden; }
+.suplemento-card img, .maquina-card img { background: linear-gradient(45deg, rgba(255,215,0,0.02), rgba(255,140,0,0.02)); }
+.section-title { font-size: 2rem; margin: 2rem 0 1rem 0; color: var(--saiya-gold); font-weight:700; }
+
+/* Small responsiveness */
+@media (max-width: 768px) {
+    .hero { height: 48vh; }
+    .hero-card { display: none; }
+}
+
+/* Portada specific */
+.portada-rect { border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, rgba(10,10,10,0.0), rgba(10,10,10,0.0)); max-width: 1100px; }
+.portada-img { width: 100%; height: 620px; object-fit: cover; image-rendering: auto; image-rendering: -webkit-optimize-contrast; border-radius:12px; }
+
+/* Intro styles */
+.intro-logo { width: 140px; height: auto; border-radius:12px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+
+/* Ensure hero uses less blur and larger rectangle */
+.hero-bg { opacity: 0; filter: none; }
+.hero-overlay { background: linear-gradient(180deg, rgba(10,10,10,0.0), rgba(10,10,10,0.4)); }
+
+/* increase prominence of titles */
+.hero-title { font-size: clamp(2rem, 4vw, 3.5rem); }
+
+/* Full-width portada background for crisp cover and slight blur */
+.hero-fullwidth { position: relative; height: 75vh; min-height: 560px; display: flex; align-items: center; }
+.portada-rect-full { position: absolute; inset: 0; background-position: center center; background-size: cover; background-repeat: no-repeat; filter: blur(1px) contrast(1.05) saturate(1.05); transform: scale(1.02); }
+
+/* overlay content centered within hero */
+.hero-overlay-content { position: relative; z-index: 2; padding-top: 3rem; padding-bottom: 3rem; }
+.hero-overlay-content .hero-title { color: var(--saiya-gold); font-weight:700; }
+
+/* CTA styles on hero */
+.btn-cta { background: linear-gradient(90deg, var(--saiya-orange) 0%, var(--saiya-gold) 100%); color:#000; font-weight:700; box-shadow: 0 8px 28px rgba(255,140,0,0.18); border-radius:10px; padding: .9rem 1.6rem; }
+
+/* slightly dark overlay for readability */
+.hero-fullwidth::before { content: ""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.42)); z-index:1; }
+
+@media (max-width: 992px) {
+    .hero-fullwidth { height: 50vh; min-height: 320px; }
+    .hero-overlay-content { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+}

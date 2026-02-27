@@ -1,0 +1,148 @@
+﻿@using System.Globalization
+@model SaiyaGymWeb.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "SaiyaGym - Inicio";
+    var culture = CultureInfo.GetCultureInfo("es-PE");
+}
+
+<!-- Preloader -->
+<div id="preloader" class="position-fixed w-100 h-100" style="background-color:rgba(255,255,255,0.8); z-index:9999;">
+    <div class="d-flex justify-content-center align-items-center h-100">
+        <img src="~/images/logo.jpg" alt="Cargando..." class="img-fluid" style="width:120px;" />
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background: linear-gradient(90deg, rgba(255,140,0,0.06), rgba(255,215,0,0.04));">
+    <div class="container">
+        <a class="navbar-brand text-brand fw-bold" href="/">SaiyaGymWeb</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item me-3">
+                    <a class="nav-link text-light" href="#maquinas">Máquinas</a>
+                </li>
+                <li class="nav-item me-3">
+                    <a class="nav-link text-light" href="#suplementos">Suplementos</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Iniciar Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="py-5" style="background: linear-gradient(180deg, rgba(255,215,0,0.04), transparent), var(--saiya-dark);">
+    <div class="container text-center text-light">
+        <img src="~/images/logo.jpg" alt="SaiyaGym" class="img-fluid mb-3" style="width:180px; filter: drop-shadow(0 0 18px rgba(255,215,0,0.9));" />
+        <h1 class="display-4 fw-bold" style="color:var(--saiya-gold);">Supera tus límites</h1>
+        <p class="lead mt-2" style="color:var(--saiya-text); max-width:720px; margin:0 auto;">Entrena con la mejor maquinaria, programas personalizados y suplementos seleccionados para maximizar tus resultados.</p>
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg me-2">Comenzar</a>
+            <a href="#maquinas" class="btn btn-outline-light btn-lg">Explorar Máquinas</a>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="py-5">
+    <div class="container">
+        <!-- Machines Section -->
+        <section id="maquinas" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h3" style="color:var(--saiya-gold);">Máquinas</h2>
+                <small class="text-muted">Equipo de última generación</small>
+            </div>
+
+            <div class="row g-4">
+                @if (ViewBag.Maquinas != null)
+                {
+                    foreach (var m in (IEnumerable<dynamic>)ViewBag.Maquinas)
+                    {
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="card h-100" style="background:var(--saiya-card);">
+                                <img src="@m.ImagenUrl" class="card-img-top img-fluid" alt="@m.Nombre" style="height:200px; object-fit:cover;" />
+                                <div class="card-body">
+                                    <h5 class="card-title" style="color:var(--saiya-gold);">@m.Nombre</h5>
+                                    <p class="card-text text-muted">@m.Descripcion</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0">
+                                    <a href="/Maquinas/Details/@m.MaquinaId" class="btn btn-outline-light">Ver máquina</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="alert alert-secondary">No hay máquinas disponibles por el momento.</div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="suplementos">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h3" style="color:var(--saiya-gold);">Suplementos</h2>
+                <small class="text-muted">Calidad y resultados</small>
+            </div>
+
+            <div class="row g-4">
+                @if (ViewBag.Productos != null)
+                {
+                    foreach (var p in (IEnumerable<dynamic>)ViewBag.Productos)
+                    {
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="card h-100" style="background:var(--saiya-card);">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title" style="color:var(--saiya-gold);">@p.Nombre</h5>
+                                    <p class="card-text text-muted mb-4">@p.Descripcion</p>
+                                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                                        <strong style="color:var(--saiya-text);">@((decimal)p.Precio).ToString("C", culture)</strong>
+                                        <a href="/Productos/Details/@p.ProductoId" class="btn btn-primary">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="alert alert-secondary">No hay productos disponibles por el momento.</div>
+                    </div>
+                }
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-4" style="background: linear-gradient(180deg, rgba(255,215,0,0.02), transparent);">
+    <div class="container text-center text-muted small">© @DateTime.Now.Year SaiyaGymWeb. Todos los derechos reservados.</div>
+</footer>
+
+@section Scripts {
+    <script>
+        // Remove preloader when the page is fully loaded
+        window.addEventListener('load', function () {
+            var preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.transition = 'opacity 0.5s ease';
+                preloader.style.opacity = '0';
+
+                setTimeout(function () {
+                    preloader.parentNode.removeChild(preloader);
+                }, 500); // Match the timeout with the CSS transition duration
+            }
+        });
+    </script>
+}

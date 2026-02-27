@@ -1,0 +1,41 @@
+@model IEnumerable<SaiyaGymWeb.Models.Membresia>
+
+@{
+    ViewData["Title"] = "Membresías";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+        <h1 class="display-5 text-neon">Membresías</h1>
+        <a asp-action="Create" class="btn btn-neon">+ Nueva Membresía</a>
+    </div>
+
+    <div class="card bg-dark text-light mt-3">
+        <div class="card-body">
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Duración (días)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.NombrePlan</td>
+                            <td>@item.Precio.ToString("C")</td>
+                            <td>@item.DuracionDias</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.MembresiaId" class="btn btn-neon btn-sm">Editar</a>
+                                <a asp-action="Delete" asp-route-id="@item.MembresiaId" class="btn btn-danger btn-sm ms-2">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

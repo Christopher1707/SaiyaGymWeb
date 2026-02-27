@@ -1,0 +1,49 @@
+@model IEnumerable<SaiyaGymWeb.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h2 class="text-brand">Productos</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nuevo Producto</a>
+</p>
+
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagenUrl))
+                    {
+                        <img src="@item.ImagenUrl" style="width:80px; height:80px; object-fit:cover;" />
+                    }
+                </td>
+                <td>@item.Nombre</td>
+                <td>@item.Precio.ToString("C2")</td>
+                <td>
+                    @item.Stock
+                    @if (item.Stock < 5)
+                    {
+                        <span class="badge badge-vencido">Bajo</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ProductoId" class="btn btn-edit btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.ProductoId" class="btn btn-delete btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

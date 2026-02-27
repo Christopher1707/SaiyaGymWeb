@@ -1,0 +1,35 @@
+@model SaiyaGymWeb.Models.Producto
+
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+
+<h2 class="text-brand">Crear Producto</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Precio</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input asp-for="Stock" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Imagen</label>
+        <input type="file" name="imagen" class="form-control" />
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="MostrarEnHome" class="form-check-input" />
+        <label class="form-check-label">Mostrar en Home</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
